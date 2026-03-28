@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Marvi — ER7122</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Josefin+Sans:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--gold:#C9A84C;--ink:#1A1612;--ink-mid:#4A3F35;--cream:#FAF8F3;--white:#FFFFFF;--muted:#A09080;--border:rgba(201,168,76,0.18)}
+body{font-family:'Josefin Sans',sans-serif;background:var(--cream);color:var(--ink);-webkit-font-smoothing:antialiased}
+.header{text-align:center;padding:2.5rem 1.5rem 0}
+.logo-emblem{width:32px;height:32px;margin:0 auto 0.6rem}
+.logo-name{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:1.5rem;letter-spacing:0.5em;text-transform:uppercase}
+.logo-sub{font-size:0.5rem;letter-spacing:0.35em;color:var(--gold);text-transform:uppercase;margin-top:0.15rem;font-weight:300}
+.divider{display:flex;align-items:center;gap:0.6rem;margin:1.4rem auto;width:min(280px,85%)}
+.divider::before{content:'';flex:1;height:0.5px;background:linear-gradient(to right,transparent,var(--gold))}
+.divider::after{content:'';flex:1;height:0.5px;background:linear-gradient(to left,transparent,var(--gold))}
+.divider-gem{width:4px;height:4px;background:var(--gold);transform:rotate(45deg);flex-shrink:0}
+.card{max-width:420px;margin:0 auto;padding:0 1rem 3rem;animation:fadeUp 0.55s cubic-bezier(.32,.72,0,1) both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.card-head{background:var(--ink);border-radius:12px 12px 0 0;padding:1.5rem 1.5rem 1.25rem;position:relative;overflow:hidden}
+.card-head::before{content:'';position:absolute;top:-60px;right:-60px;width:200px;height:200px;background:radial-gradient(circle,rgba(201,168,76,0.1),transparent 65%);border-radius:50%}
+.piece-cat{font-size:0.5rem;letter-spacing:0.35em;color:var(--gold);text-transform:uppercase;font-weight:400;margin-bottom:0.3rem}
+.piece-name{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:300;font-style:italic;color:#fff;line-height:1.2;margin-bottom:0.2rem}
+.piece-ref{font-size:0.5rem;letter-spacing:0.22em;color:rgba(255,255,255,0.3);text-transform:uppercase}
+.specs{display:grid;grid-template-columns:1fr 1fr;gap:0.5px;background:var(--border);border-left:0.5px solid var(--border);border-right:0.5px solid var(--border)}
+.spec{background:var(--white);padding:0.85rem 1.1rem}
+.spec-label{font-size:0.48rem;letter-spacing:0.2em;color:var(--muted);text-transform:uppercase;font-weight:300;margin-bottom:0.2rem}
+.spec-val{font-family:'Cormorant Garamond',serif;font-size:1rem;color:var(--ink)}
+.stones-strip{background:var(--white);border-left:0.5px solid var(--border);border-right:0.5px solid var(--border);border-top:0.5px solid var(--border);padding:0.75rem 1.1rem;display:flex;flex-wrap:wrap;gap:0.4rem;align-items:center}
+.stones-label{font-size:0.45rem;letter-spacing:0.2em;color:var(--muted);text-transform:uppercase;font-weight:300;margin-right:0.25rem;flex-shrink:0}
+.stone-pill{display:inline-block;background:rgba(201,168,76,0.08);border:0.5px solid rgba(201,168,76,0.25);border-radius:100px;padding:0.18rem 0.6rem;font-size:0.5rem;letter-spacing:0.1em;color:var(--ink-mid);text-transform:uppercase;font-weight:300}
+.rate-section{background:var(--white);border:0.5px solid var(--border);border-top:0.5px solid var(--border);padding:1.2rem 1.1rem 1rem;margin-top:0.5px}
+.rate-section-title{font-size:0.48rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--muted);font-weight:300;margin-bottom:0.9rem}
+.rate-row{margin-bottom:0.75rem}
+.rate-row:last-child{margin-bottom:0}
+.rate-row-label{font-size:0.45rem;letter-spacing:0.18em;color:var(--muted);text-transform:uppercase;font-weight:300;margin-bottom:0.35rem}
+.input-wrap{display:flex;border:0.5px solid var(--border);border-radius:4px;overflow:hidden;transition:border-color 0.25s ease}
+.input-wrap:focus-within{border-color:var(--gold)}
+.input-prefix{padding:0.7rem 0.8rem;background:rgba(201,168,76,0.05);border-right:0.5px solid var(--border);font-size:0.52rem;letter-spacing:0.1em;color:var(--gold);font-weight:400;white-space:nowrap;display:flex;align-items:center}
+.rate-input{flex:1;border:none;outline:none;padding:0.7rem 0.8rem;font-family:'Cormorant Garamond',serif;font-size:1.05rem;color:var(--ink);background:transparent;width:0}
+.rate-input::placeholder{color:#D0C8BE;font-style:italic}
+.price-box{border:0.5px solid var(--border);border-top:none;border-radius:0 0 12px 12px;background:linear-gradient(160deg,rgba(201,168,76,0.05) 0%,rgba(250,248,243,0) 60%);padding:1.5rem 1.1rem 1.25rem;text-align:center;min-height:110px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.3rem}
+.price-idle{font-size:0.5rem;letter-spacing:0.25em;color:#CCBFB0;text-transform:uppercase;font-weight:300}
+.price-eyebrow{font-size:0.48rem;letter-spacing:0.3em;color:var(--gold);text-transform:uppercase;font-weight:300;display:none}
+.price-number{font-family:'Cormorant Garamond',serif;font-size:2.4rem;font-weight:300;color:var(--ink);line-height:1;opacity:0;transform:translateY(6px);transition:opacity 0.45s cubic-bezier(.32,.72,0,1),transform 0.45s cubic-bezier(.32,.72,0,1);display:none}
+.price-number.show{opacity:1;transform:translateY(0)}
+.breakdown{display:none;width:100%;margin-top:0.6rem;border-top:0.5px solid var(--border);padding-top:0.75rem;flex-direction:column;gap:0.3rem}
+.breakdown.show{display:flex}
+.brow{display:flex;justify-content:space-between;align-items:center}
+.blabel{font-size:0.48rem;letter-spacing:0.12em;color:var(--muted);text-transform:uppercase;font-weight:300}
+.bval{font-family:'Cormorant Garamond',serif;font-size:0.85rem;color:var(--ink-mid)}
+.bdivider{height:0.5px;background:var(--border);width:100%;margin:0.2rem 0}
+.brow.total .blabel{color:var(--ink);font-weight:400}
+.brow.total .bval{color:var(--ink);font-size:1rem;font-weight:400}
+.price-note{font-size:0.43rem;letter-spacing:0.1em;color:#D4CCC4;text-transform:uppercase;margin-top:0.75rem;font-weight:300;line-height:1.7}
+</style>
+</head>
+<body>
+<div class="header">
+  <svg class="logo-emblem" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="16" cy="16" r="15" stroke="#C9A84C" stroke-width="0.6"/>
+    <path d="M9 22 L12.5 11 L16 18 L19.5 11 L23 22" stroke="#C9A84C" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <circle cx="16" cy="9.5" r="1.2" fill="#C9A84C" opacity="0.55"/>
+  </svg>
+  <div class="logo-name">Marvi</div>
+  <div class="logo-sub">Estd &nbsp;·&nbsp; 2025 &nbsp;·&nbsp; Mumbai</div>
+</div>
+<div class="divider"><div class="divider-gem"></div></div>
+<div class="card">
+  <div class="card-head">
+    <div class="piece-cat">EARRING</div>
+    <div class="piece-name">ER7122</div>
+    <div class="piece-ref">Ref &nbsp;·&nbsp; ER7122</div>
+  </div>
+  <div class="specs">
+    <div class="spec"><div class="spec-label">Gross Weight</div><div class="spec-val">11.56 g</div></div>
+    <div class="spec"><div class="spec-label">Gold Weight</div><div class="spec-val">9.41 g</div></div>
+    <div class="spec"><div class="spec-label">Diamond Weight</div><div class="spec-val">0.54 cts</div></div>
+    <div class="spec"><div class="spec-label">Labour / gm</div><div class="spec-val">₹2,500</div></div>
+  </div>
+  <div class="stones-strip"><span class="stones-label">Set with</span><span class="stone-pill">Diamonds · 56 pcs · 0.54 cts</span><span class="stone-pill">MILKY AQUAMARINE · PEAR</span></div>
+  <div class="rate-section">
+    <div class="rate-section-title">Enter today's gold rate to calculate price</div>
+    <div class="rate-row">
+      <div class="rate-row-label">Gold Rate &nbsp;/&nbsp; gram</div>
+      <div class="input-wrap">
+        <span class="input-prefix">₹ / gm</span>
+        <input class="rate-input" id="goldRate" type="number" placeholder="e.g. 9500" min="1" inputmode="numeric" autocomplete="off">
+      </div>
+    </div>
+  </div>
+  <div class="price-box">
+    <span class="price-idle" id="priceIdle">Enter gold rate above</span>
+    <span class="price-eyebrow" id="priceEyebrow">Final Price (MRP)</span>
+    <span class="price-number" id="priceNum">₹0</span>
+    <div class="breakdown" id="breakdown">
+      <div class="brow"><span class="blabel">Gold Value</span><span class="bval" id="bGold">—</span></div>
+      <div class="brow"><span class="blabel">Diamonds + Stones + Labour</span><span class="bval" id="bFixed">—</span></div>
+      <div class="bdivider"></div>
+      <div class="brow"><span class="blabel">Cost</span><span class="bval" id="bCost">—</span></div>
+      <div class="bdivider"></div>
+      <div class="brow total"><span class="blabel">MRP &nbsp;(Cost × 1.3)</span><span class="bval" id="bMrp">—</span></div>
+    </div>
+    <p class="price-note">Prices vary with gold market rate</p>
+  </div>
+</div>
+<script>
+var netWt      = 9.41;
+var totalFixed = 73483.0;
+
+function fmt(n) {
+  return '₹' + Math.round(n).toLocaleString('en-IN');
+}
+
+var debounce;
+document.getElementById('goldRate').addEventListener('input', function() {
+  clearTimeout(debounce);
+  debounce = setTimeout(function() {
+    var rate = parseFloat(document.getElementById('goldRate').value);
+    if (!rate || rate <= 0) {
+      document.getElementById('priceIdle').style.display = '';
+      document.getElementById('priceEyebrow').style.display = 'none';
+      document.getElementById('priceNum').style.display = 'none';
+      document.getElementById('priceNum').classList.remove('show');
+      document.getElementById('breakdown').classList.remove('show');
+      return;
+    }
+    var goldVal = netWt * rate;
+    var cost    = goldVal + totalFixed;
+    var mrp     = cost * 1.3;
+
+    document.getElementById('priceIdle').style.display    = 'none';
+    document.getElementById('priceEyebrow').style.display = 'block';
+    document.getElementById('priceNum').style.display     = 'block';
+    document.getElementById('priceNum').textContent       = fmt(mrp);
+    document.getElementById('bGold').textContent          = fmt(goldVal);
+    document.getElementById('bFixed').textContent         = fmt(totalFixed);
+    document.getElementById('bCost').textContent          = fmt(cost);
+    document.getElementById('bMrp').textContent           = fmt(mrp);
+
+    requestAnimationFrame(function() {
+      document.getElementById('priceNum').classList.add('show');
+      document.getElementById('breakdown').classList.add('show');
+    });
+  }, 300);
+});
+</script>
+</body>
+</html>
